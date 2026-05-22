@@ -1,0 +1,83 @@
+1. Write a query to calculate the average age of employees in each department. -- dep name , avg age
+
+Answer : 
+SELECT avg(emp.age) as emp_avg_age,dep.name as department_name
+FROM employees emp 
+LEFT JOIN departments dep ON emp.department_id = dep.id
+group by dep.name
+
+Output : 
++-------------+-----------------+
+| emp_avg_age | department_name |
++-------------+-----------------+
+|     38.4000 | HR              |
+|     41.4500 | Finance         |
+|     41.4000 | Marketing       |
+|     38.5500 | Operations      |
+|     37.5500 | IT              |
++-------------+-----------------+
+
+
+2. Write a query to find the department with the highest number of employees whose age is above 40. -- dempname , count
+
+Ouery :
+SELECT count(*) as emp_count, dep.name as department_name
+FROM employees emp 
+LEFT JOIN departments dep ON emp.department_id = dep.id
+where emp.age > 40
+group by dep.name
+order by count(*) desc
+limit 1;
+
+Output : 
+
++-----------+-----------------+
+| emp_count | department_name |
++-----------+-----------------+
+|       101 | Operations      |
++-----------+-----------------+
+
+
+3. Write a query to retrieve the count of employees who have in joined in last 100 days. -- count
+
+Query:
+select count(*) as last_joined_date_count from employees 
+where joining_date >=DATE_SUB(CURDATE(), INTERVAL 100 DAY);
+
+
+Output
++------------------------+
+| last_joined_date_count |
++------------------------+
+|                    100 |
++------------------------+
+
+
+4. Write a query to update the joining date of all employees in the HR department to the yesterday. -- 
+
+Query:
+update employees emp
+join departments dep
+on emp.department_id = dep.id
+set joining_date = DATE_SUB(CURDATE(), INTERVAL 1 DAY)
+where dep.name = 'HR';
+Output:
+Updated
+
+
+
+5. Write a query to retrieve the count of employees who have in joined in last 100 days.
+
+select count(*) as last_joined_date_count from employees 
+where joining_date >=DATE_SUB(CURDATE(), INTERVAL 100 DAY);
+
+Output:
++------------------------+
+| last_joined_date_count |
++------------------------+
+|                    280 |
++------------------------+
+
+
+
+
